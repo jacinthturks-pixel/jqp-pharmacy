@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head><meta name="viewport" content="width=device-width,initial-scale=1"><title>JQP Icon Maker</title></head>
+<body style="font-family:sans-serif;text-align:center;padding:30px;background:#f0fdf4">
+  <h2 style="color:#15803d">JQP App Icon Generator</h2>
+  <canvas id="c" width="512" height="512" style="width:180px;height:180px;border-radius:28px;box-shadow:0 8px 20px rgba(0,0,0,0.15)"></canvas>
+  <div style="margin-top:20px;display:flex;flex-direction:column;gap:12px;max-width:260px;margin-inline:auto">
+    <button onclick="dl(192)" style="padding:14px;background:#15803d;color:#fff;border:none;border-radius:10px;font-weight:bold">1. Download icon-192.png</button>
+    <button onclick="dl(512)" style="padding:14px;background:#dc2626;color:#fff;border:none;border-radius:10px;font-weight:bold">2. Download icon-512.png</button>
+  </div>
+  <script>
+    function draw(ctx, size) {
+      ctx.save();
+      ctx.fillStyle = '#14532d';
+      ctx.fillRect(0, 0, size, size);
+      ctx.scale(size / 100, size / 100);
+      ctx.beginPath(); ctx.arc(50, 50, 42, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff'; ctx.fill();
+      ctx.lineWidth = 3; ctx.strokeStyle = '#15803d'; ctx.stroke();
+      const pill = (x, y, ang, col) => {
+        ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
+        ctx.fillStyle = col; ctx.beginPath(); ctx.roundRect(-7, -14, 14, 28, 7); ctx.fill();
+        ctx.restore();
+      };
+      pill(38, 32, -0.4, '#15803d');
+      pill(62, 32, 0.4, '#dc2626');
+      ctx.fillStyle = '#dc2626'; ctx.font = '900 20px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('JQP', 50, 68);
+      ctx.strokeStyle = '#15803d'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.arc(50, 56, 23, 0.25, Math.PI - 0.25); ctx.stroke();
+      ctx.restore();
+    }
+    draw(document.getElementById('c').getContext('2d'), 512);
+    function dl(s) {
+      const cv = document.createElement('canvas'); cv.width = s; cv.height = s;
+      draw(cv.getContext('2d'), s);
+      const a = document.createElement('a'); a.download = `icon-${s}.png`; a.href = cv.toDataURL('image/png'); a.click();
+    }
+  </script>
+</body>
+</html>

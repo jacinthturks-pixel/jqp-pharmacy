@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head><meta name="viewport" content="width=device-width,initial-scale=1"><title>VAPID Key Maker</title></head>
+<body style="font-family:sans-serif;padding:20px;background:#f0fdf4;max-width:500px;margin:auto">
+  <h2 style="color:#15803d">JQP Push Key Generator</h2>
+  <button onclick="gen()" style="width:100%;padding:14px;background:#15803d;color:#fff;border:none;border-radius:10px;font-weight:bold">Generate My VAPID Keys</button>
+  <p style="font-size:12px;margin-top:16px"><strong>1. Public Key</strong> (Paste into Admin App Settings):</p>
+  <textarea id="pub" rows="3" style="width:100%;font-size:11px;padding:8px"></textarea>
+  <p style="font-size:12px;margin-top:12px"><strong>2. VAPID_KEYS_JSON</strong> (Paste into Supabase Secrets):</p>
+  <textarea id="sec" rows="6" style="width:100%;font-size:11px;padding:8px"></textarea>
+  <script>
+    async function gen() {
+      const kp = await crypto.subtle.generateKey({ name:'ECDSA', namedCurve:'P-256' }, true, ['sign','verify']);
+      const publicKey = await crypto.subtle.exportKey('jwk', kp.publicKey);
+      const privateKey = await crypto.subtle.exportKey('jwk', kp.privateKey);
+      const raw = new Uint8Array(await crypto.subtle.exportKey('raw', kp.publicKey));
+      const b64u = btoa(String.fromCharCode(...raw)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+      document.getElementById('pub').value = b64u;
+      document.getElementById('sec').value = JSON.stringify({ publicKey, privateKey });
+    }
+  </script>
+</body>
+</html>

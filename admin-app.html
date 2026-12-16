@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -22,17 +22,13 @@
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen font-sans pb-12">
 
-  <!-- OPENING SPLASH ANIMATION -->
   <div id="splashScreen" class="fixed inset-0 z-50 bg-gradient-to-br from-green-950 via-green-900 to-emerald-950 flex flex-col items-center justify-center p-6 text-white transition-opacity duration-700">
     <div id="splashLogo" class="anim-logo mb-4 drop-shadow-2xl"></div>
     <h1 class="anim-name text-2xl sm:text-3xl font-extrabold text-center text-white">JULIQUINES PHARMACY</h1>
-    <div class="anim-sub mt-2 flex flex-col items-center gap-2">
-      <div class="h-1 w-28 bg-red-500 rounded-full"></div>
-      <p class="text-xs text-green-200">Owner Command Center & Juliet AI</p>
-    </div>
+    <div class="anim-sub mt-2 flex flex-col items-center gap-2"><div class="h-1 w-28 bg-red-500 rounded-full"></div><p class="text-xs text-green-200">Owner Command Center & Juliet AI</p></div>
   </div>
 
-  <!-- CLEAN PIN LOCK -->
+  <!-- PIN LOCK -->
   <div id="adminLock" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-green-50 via-white to-red-50">
     <div class="bg-white max-w-sm w-full rounded-2xl shadow-xl border border-green-200 p-6 space-y-4 text-center">
       <div id="admLockLogo" class="inline-block"></div>
@@ -46,6 +42,10 @@
         <input type="password" id="adminPinInput" required placeholder="Enter Owner PIN" class="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-700">
         <button type="submit" class="w-full bg-green-800 hover:bg-green-900 text-white font-semibold py-2.5 rounded-lg text-sm">Unlock Owner App</button>
       </form>
+      <div class="flex gap-2 pt-1">
+        <button type="button" onclick="triggerInstall()" class="install-btn flex-1 bg-slate-900 hover:bg-black text-white text-xs font-bold py-2 rounded-lg">📲 Install App</button>
+        <button type="button" onclick="enableNotifications('admin')" class="notif-btn flex-1 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold py-2 rounded-lg">🔔 Enable Alerts</button>
+      </div>
     </div>
   </div>
 
@@ -58,9 +58,11 @@
           <div><h1 id="admStoreTitle" class="font-bold text-base leading-tight">JULIQUINES PHARMACY — Owner App</h1><p id="admStoreContact" class="text-[11px] text-green-200"></p></div>
         </div>
         <div class="flex flex-wrap items-center gap-2 text-xs">
+          <button onclick="triggerInstall()" class="install-btn bg-white text-green-900 px-2.5 py-1 rounded-lg font-bold">📲 Install</button>
+          <button onclick="enableNotifications('admin')" class="notif-btn bg-amber-500 text-white px-2.5 py-1 rounded-lg font-bold">🔔 Alerts</button>
           <span id="admSyncBadge" class="bg-green-950 px-2.5 py-1 rounded-lg">🟡 Local</span>
-          <span class="bg-green-950 px-2.5 py-1 rounded-lg">🇬🇭 Ghana: <strong id="clockGhana">--:--</strong></span>
-          <span class="bg-green-950 px-2.5 py-1 rounded-lg">🇺🇸 USA (ET): <strong id="clockUSA">--:--</strong></span>
+          <span class="bg-green-950 px-2.5 py-1 rounded-lg">🇬🇭 <strong id="clockGhana">--:--</strong></span>
+          <span class="bg-green-950 px-2.5 py-1 rounded-lg">🇺🇸 <strong id="clockUSA">--:--</strong></span>
           <button onclick="lockAdmin()" class="bg-red-600 hover:bg-red-700 px-3 py-1 rounded-lg font-semibold">Lock</button>
         </div>
       </div>
@@ -70,49 +72,39 @@
       <nav class="flex md:flex-col gap-1 overflow-x-auto md:w-56 bg-white p-2.5 rounded-xl border h-fit">
         <button onclick="switchAdmTab('juliet')" id="admNav-juliet" class="adm-nav bg-green-700 text-white text-left px-3 py-2 rounded-lg text-xs md:text-sm font-medium whitespace-nowrap">🤖 Ask <span id="admAiNavName">Juliet</span> <span id="admAlertBadge" class="hidden ml-1 bg-red-600 text-white px-1.5 rounded-full text-[10px]">0</span></button>
         <button onclick="switchAdmTab('overview')" id="admNav-overview" class="adm-nav text-slate-600 hover:bg-slate-100 text-left px-3 py-2 rounded-lg text-xs md:text-sm font-medium whitespace-nowrap">📊 Live Overview</button>
+        <button onclick="switchAdmTab('inventory')" id="admNav-inventory" class="adm-nav text-slate-600 hover:bg-slate-100 text-left px-3 py-2 rounded-lg text-xs md:text-sm font-medium whitespace-nowrap">💊 Drug Registry & Stock</button>
+        <button onclick="switchAdmTab('sales')" id="admNav-sales" class="adm-nav text-slate-600 hover:bg-slate-100 text-left px-3 py-2 rounded-lg text-xs md:text-sm font-medium whitespace-nowrap">💳 Sales & Drug Lifecycle</button>
         <button onclick="switchAdmTab('attendance')" id="admNav-attendance" class="adm-nav text-slate-600 hover:bg-slate-100 text-left px-3 py-2 rounded-lg text-xs md:text-sm font-medium whitespace-nowrap">🕒 Staff & Punctuality</button>
-        <button onclick="switchAdmTab('sales')" id="admNav-sales" class="adm-nav text-slate-600 hover:bg-slate-100 text-left px-3 py-2 rounded-lg text-xs md:text-sm font-medium whitespace-nowrap">💳 MoMo & Deliveries</button>
-        <button onclick="switchAdmTab('inventory')" id="admNav-inventory" class="adm-nav text-slate-600 hover:bg-slate-100 text-left px-3 py-2 rounded-lg text-xs md:text-sm font-medium whitespace-nowrap">💊 Inventory & Prices</button>
         <button onclick="switchAdmTab('spots')" id="admNav-spots" class="adm-nav text-slate-600 hover:bg-slate-100 text-left px-3 py-2 rounded-lg text-xs md:text-sm font-medium whitespace-nowrap">🔍 Blind Spot-Checks</button>
         <button onclick="switchAdmTab('settings')" id="admNav-settings" class="adm-nav text-slate-600 hover:bg-slate-100 text-left px-3 py-2 rounded-lg text-xs md:text-sm font-medium whitespace-nowrap">⚙️ Cloud & AI Settings</button>
       </nav>
 
       <main class="flex-1 min-w-0 space-y-6">
-        <!-- JULIET AI -->
         <section id="admView-juliet" class="grid grid-cols-1 lg:grid-cols-3 gap-5">
           <div class="lg:col-span-2 bg-white rounded-xl border p-5 space-y-4 shadow-sm">
             <div class="flex items-center justify-between border-b pb-3">
-              <div>
-                <h2 class="font-bold text-base text-green-900">🤖 <span id="admAiTitle">Juliet</span> — Store Voice Assistant</h2>
-                <p class="text-xs text-slate-500">Tap the red mic to talk directly to Juliet, or tap a quick briefing button.</p>
-              </div>
+              <div><h2 class="font-bold text-base text-green-900">🤖 <span id="admAiTitle">Juliet</span> — Store Voice Assistant</h2><p class="text-xs text-slate-500">Ask Juliet about sales, staff times, countries, suppliers, or needed drugs.</p></div>
               <button onclick="renameAdminAI()" class="text-xs bg-slate-100 hover:bg-slate-200 px-2.5 py-1 rounded-lg">Rename AI</button>
             </div>
-
             <div class="flex flex-wrap gap-1.5 text-xs">
               <button onclick="askJuliet('Give me a full report of what is happening today')" class="bg-green-50 text-green-800 px-3 py-1.5 rounded-lg font-medium">📋 Today's Briefing</button>
-              <button onclick="askJuliet('Who is on duty and what time did they report?')" class="bg-green-50 text-green-800 px-3 py-1.5 rounded-lg font-medium">🕒 Duty & Arrival Times</button>
-              <button onclick="askJuliet('How many sales and drugs sold?')" class="bg-green-50 text-green-800 px-3 py-1.5 rounded-lg font-medium">💰 Sales & Drugs Sold</button>
-              <button onclick="askJuliet('What products are needed?')" class="bg-red-50 text-red-700 px-3 py-1.5 rounded-lg font-medium">⚠️ Needed Products</button>
+              <button onclick="askJuliet('Who is on duty and what time did they report?')" class="bg-green-50 text-green-800 px-3 py-1.5 rounded-lg font-medium">🕒 Duty & Arrival</button>
+              <button onclick="askJuliet('How many sales and drugs sold?')" class="bg-green-50 text-green-800 px-3 py-1.5 rounded-lg font-medium">💰 Sales</button>
+              <button onclick="askJuliet('What products are needed?')" class="bg-red-50 text-red-700 px-3 py-1.5 rounded-lg font-medium">⚠️ Needed Drugs</button>
             </div>
-
             <div id="julietChatLog" class="bg-slate-50 border rounded-xl p-4 h-72 overflow-y-auto space-y-3 text-sm"></div>
-
             <form onsubmit="event.preventDefault(); askJuliet(document.getElementById('julietInput').value, false, true)" class="flex gap-2">
-              <button type="button" id="julietMicBtn" onclick="julietVoiceAsk()" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-xs font-bold whitespace-nowrap">🎙️ Talk to Juliet</button>
-              <input type="text" id="julietInput" placeholder="Or type a question for Juliet..." class="flex-1 border rounded-lg px-3 py-2 text-sm">
+              <button type="button" id="julietMicBtn" onclick="julietVoiceAsk()" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-xs font-bold whitespace-nowrap">🎙️ Talk</button>
+              <input type="text" id="julietInput" placeholder="Ask Juliet anything..." class="flex-1 border rounded-lg px-3 py-2 text-sm">
               <button type="submit" class="bg-green-700 text-white px-4 py-2 rounded-lg text-xs font-bold">Ask</button>
             </form>
           </div>
-
           <div class="bg-white rounded-xl border p-4 space-y-3 shadow-sm h-fit">
             <h3 class="font-bold text-sm text-red-700">🚨 Important Store & Demand Alerts</h3>
-            <p class="text-[11px] text-slate-500">Live alerts when customers request drugs not yet added to the store.</p>
             <div id="admImportantAlerts" class="space-y-2 text-xs max-h-96 overflow-y-auto"></div>
           </div>
         </section>
 
-        <!-- OVERVIEW -->
         <section id="admView-overview" class="hidden space-y-6">
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <div class="bg-white p-4 rounded-xl border shadow-sm"><p class="text-xs text-slate-500">Total Revenue</p><p id="admRev" class="text-2xl font-bold text-green-700 mt-1">GH₵ 0.00</p></div>
@@ -123,7 +115,41 @@
           <div class="bg-white rounded-xl border p-5 shadow-sm"><h2 class="font-bold mb-3">Secret Live Audit Stream</h2><div id="admAuditStream" class="divide-y max-h-96 overflow-y-auto text-sm"></div></div>
         </section>
 
-        <!-- ATTENDANCE -->
+        <section id="admView-inventory" class="hidden bg-white rounded-xl border p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap justify-between items-center gap-3">
+            <div><h2 class="font-bold">Drug Registry, Sources, Countries & Stock</h2><p class="text-xs text-slate-500">Track manufacturer, supplier, country, weight, size, FDA #, batch, serials & dates.</p></div>
+            <button onclick="openAdmReceiveModal()" class="bg-green-700 hover:bg-green-800 text-white text-xs font-semibold px-4 py-2 rounded-lg">+ Add Drug / Stock</button>
+          </div>
+          <input type="text" id="admInvSearch" oninput="renderAdminAll()" placeholder="Search by drug, country, company, supplier, batch, or serial #..." class="w-full border rounded-lg px-3 py-2 text-sm">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm border-collapse">
+              <thead><tr class="border-b text-xs text-slate-500 uppercase"><th class="py-2 pr-3">Product (Weight/Size)</th><th class="py-2 px-3">Source / Company / Country</th><th class="py-2 px-3">Batch & Date Bought</th><th class="py-2 px-3">Qty & Location</th><th class="py-2 px-3">Cost / Sell</th><th class="py-2 pl-3 text-right">Actions</th></tr></thead>
+              <tbody id="admInvBody" class="divide-y"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="admView-sales" class="hidden space-y-6">
+          <div class="bg-white rounded-xl border p-5 shadow-sm space-y-4">
+            <h2 class="font-bold">1. MoMo Payment Proof & Deliveries</h2>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm border-collapse">
+                <thead><tr class="border-b text-xs text-slate-500 uppercase"><th class="py-2 pr-3">Time</th><th class="py-2 px-3">Tx ID</th><th class="py-2 px-3">Sender</th><th class="py-2 px-3">Items</th><th class="py-2 px-3">Staff</th><th class="py-2 pl-3 text-right">Total</th></tr></thead>
+                <tbody id="admSalesBody" class="divide-y"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl border p-5 shadow-sm space-y-4">
+            <div><h2 class="font-bold text-green-900">2. Sold Drug Lifecycle (Date Bought ➔ Date Sold)</h2><p class="text-xs text-slate-500">Full traceability for every unit/serial sold.</p></div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm border-collapse">
+                <thead><tr class="border-b text-xs text-slate-500 uppercase"><th class="py-2 pr-3">Drug (Weight/Size)</th><th class="py-2 px-3">Batch & Serial #</th><th class="py-2 px-3">Company / Country / Source</th><th class="py-2 px-3">Date Bought</th><th class="py-2 px-3">Date Sold</th><th class="py-2 pl-3 text-right">Price</th></tr></thead>
+                <tbody id="admSoldLifecycleBody" class="divide-y"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
         <section id="admView-attendance" class="hidden space-y-6">
           <div class="bg-white rounded-xl border p-5 shadow-sm">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
@@ -135,32 +161,6 @@
           <div class="bg-white rounded-xl border p-5 shadow-sm"><h2 class="font-bold mb-3">Registered Employees</h2><div id="admEmployeeList" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm"></div></div>
         </section>
 
-        <!-- SALES -->
-        <section id="admView-sales" class="hidden bg-white rounded-xl border p-5 shadow-sm space-y-4">
-          <h2 class="font-bold">Sales, MoMo Proof & Deliveries</h2>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left text-sm border-collapse">
-              <thead><tr class="border-b text-xs text-slate-500 uppercase"><th class="py-2 pr-3">Time</th><th class="py-2 px-3">Tx ID</th><th class="py-2 px-3">Sender</th><th class="py-2 px-3">Items</th><th class="py-2 px-3">Staff</th><th class="py-2 pl-3 text-right">Total</th></tr></thead>
-              <tbody id="admSalesBody" class="divide-y"></tbody>
-            </table>
-          </div>
-        </section>
-
-        <!-- INVENTORY -->
-        <section id="admView-inventory" class="hidden bg-white rounded-xl border p-5 shadow-sm space-y-4">
-          <div class="flex flex-wrap justify-between items-center gap-3">
-            <div><h2 class="font-bold">Juliquines Pharmacy Inventory</h2><p class="text-xs text-slate-500">Add all store products here. Changes sync live to the Ghana Employee App.</p></div>
-            <button onclick="openAdmReceiveModal()" class="bg-green-700 hover:bg-green-800 text-white text-xs font-semibold px-4 py-2 rounded-lg">+ Add Product / Stock</button>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left text-sm border-collapse">
-              <thead><tr class="border-b text-xs text-slate-500 uppercase"><th class="py-2 pr-3">Product</th><th class="py-2 px-3">Location</th><th class="py-2 px-3">Qty</th><th class="py-2 px-3">Cost/Sell</th><th class="py-2 px-3">Expiry</th><th class="py-2 pl-3 text-right">Actions</th></tr></thead>
-              <tbody id="admInvBody" class="divide-y"></tbody>
-            </table>
-          </div>
-        </section>
-
-        <!-- SPOT CHECKS -->
         <section id="admView-spots" class="hidden space-y-6">
           <div class="bg-white rounded-xl border p-5 shadow-sm">
             <h2 class="font-bold mb-1">Send Blind Spot-Check</h2>
@@ -169,7 +169,6 @@
           <div class="bg-white rounded-xl border p-5 shadow-sm space-y-3"><h2 class="font-bold">Spot-Check Results</h2><div id="admSpotResults" class="space-y-3 text-sm"></div></div>
         </section>
 
-        <!-- CLOUD & AI SETTINGS -->
         <section id="admView-settings" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div class="bg-white rounded-xl border p-5 shadow-sm space-y-4">
             <h2 class="font-bold">Store & AI Configuration</h2>
@@ -180,17 +179,19 @@
               <div class="grid grid-cols-2 gap-3"><div><label class="text-xs text-slate-500">Report Time</label><input type="time" id="setReportTime" class="w-full border rounded-lg px-3 py-2"></div><div><label class="text-xs text-slate-500">Closing Time</label><input type="time" id="setCloseTime" class="w-full border rounded-lg px-3 py-2"></div></div>
               <div class="grid grid-cols-2 gap-3"><div><label class="text-xs text-slate-500">Currency</label><input type="text" id="setCurrency" class="w-full border rounded-lg px-3 py-2"></div><div><label class="text-xs text-slate-500">Owner PIN</label><input type="text" id="setPin" class="w-full border rounded-lg px-3 py-2"></div></div>
               <div class="bg-blue-50 border border-blue-200 p-3 rounded-lg space-y-1">
-                <label class="block text-xs font-bold text-blue-900">Gemini API Key (Enables Twi/Ga/Ewe Audio & Live Web Search)</label>
+                <label class="block text-xs font-bold text-blue-900">Gemini API Key (Twi/Ga/Ewe Audio & Live Web Search)</label>
                 <input type="password" id="setGeminiKey" placeholder="Paste Gemini API Key (optional)" class="w-full border rounded-lg px-3 py-1.5 text-xs bg-white">
               </div>
-              <button type="submit" class="bg-green-700 text-white px-4 py-2 rounded-lg font-semibold text-xs">Save Store & AI Settings</button>
+              <div class="bg-amber-50 border border-amber-200 p-3 rounded-lg space-y-1">
+                <label class="block text-xs font-bold text-amber-900">VAPID Public Key (Optional: For Closed-App Background Push)</label>
+                <input type="text" id="setVapidKey" placeholder="Paste VAPID Public Key" class="w-full border rounded-lg px-3 py-1.5 text-xs bg-white">
+              </div>
+              <button type="submit" class="bg-green-700 text-white px-4 py-2 rounded-lg font-semibold text-xs">Save Settings</button>
             </form>
           </div>
-
           <div class="bg-white rounded-xl border p-5 shadow-sm space-y-3 h-fit">
             <h2 class="font-bold text-green-800">🌐 Live Cloud Link (USA ➔ Ghana via Supabase)</h2>
-            <p class="text-xs text-slate-500">Connect both apps over the internet using a free Supabase project.</p>
-            <input type="text" id="setSbUrl" placeholder="Supabase Project URL (https://....supabase.co)" class="w-full border rounded-lg px-3 py-2 text-xs">
+            <input type="text" id="setSbUrl" placeholder="Supabase Project URL" class="w-full border rounded-lg px-3 py-2 text-xs">
             <input type="text" id="setSbKey" placeholder="Supabase Publishable or Anon Key" class="w-full border rounded-lg px-3 py-2 text-xs">
             <div class="flex flex-wrap gap-2">
               <button type="button" onclick="connectAdmCloud()" class="bg-blue-700 text-white px-4 py-2 rounded-lg font-semibold text-xs">Save & Connect Live</button>
@@ -217,16 +218,27 @@
   </div>
 
   <div id="admReceiveModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-xl max-w-md w-full p-6 shadow-xl">
-      <h3 class="font-bold text-lg mb-3">Add New Product / Stock</h3>
-      <form onsubmit="saveAdmStock(event)" class="space-y-3 text-sm">
-        <input type="text" id="admRecName" required placeholder="Product Name & Strength" class="w-full border rounded-lg px-3 py-2">
-        <div class="grid grid-cols-2 gap-3"><select id="admRecCat" class="border rounded-lg px-3 py-2 bg-white"></select><select id="admRecLoc" class="border rounded-lg px-3 py-2 bg-white"></select></div>
-        <div class="grid grid-cols-2 gap-3"><input type="text" id="admRecBatch" required placeholder="Batch #" class="border rounded-lg px-3 py-2"><input type="date" id="admRecExp" required class="border rounded-lg px-3 py-2"></div>
-        <div class="grid grid-cols-3 gap-2"><input type="number" step="0.01" id="admRecCost" required placeholder="Cost" class="border rounded-lg px-3 py-2"><input type="number" step="0.01" id="admRecPrice" required placeholder="Sell" class="border rounded-lg px-3 py-2"><input type="number" min="1" id="admRecQty" required placeholder="Qty" class="border rounded-lg px-3 py-2"></div>
-        <label class="flex items-center gap-2 text-xs"><input type="checkbox" id="admRecSer"> <span>Assign unique Serial # to each box</span></label>
-        <div class="flex justify-end gap-2"><button type="button" onclick="document.getElementById('admReceiveModal').classList.add('hidden')" class="px-4 py-2 text-xs bg-slate-100 rounded-lg">Cancel</button><button type="submit" class="px-4 py-2 text-xs bg-green-700 text-white rounded-lg">Save Product</button></div>
+    <div class="bg-white rounded-xl max-w-lg w-full p-6 shadow-xl max-h-[90vh] overflow-y-auto">
+      <h3 class="font-bold text-lg mb-3 text-green-900">Add Drug / Product Full Details</h3>
+      <form onsubmit="saveAdmStock(event)" class="space-y-3 text-xs sm:text-sm">
+        <div><label class="block text-xs font-semibold text-slate-600 mb-1">Product / Drug Name *</label><input type="text" id="admRecName" required placeholder="e.g., Amoxicillin Capsules" class="w-full border rounded-lg px-3 py-2"></div>
+        <div class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-semibold text-slate-600 mb-1">Category *</label><select id="admRecCat" class="w-full border rounded-lg px-3 py-2 bg-white"></select></div><div><label class="block text-xs font-semibold text-slate-600 mb-1">Store Location *</label><select id="admRecLoc" class="w-full border rounded-lg px-3 py-2 bg-white"></select></div></div>
+        <div class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-semibold text-slate-600 mb-1">Weight / Strength</label><input type="text" id="admRecWeight" placeholder="e.g., 500mg" class="w-full border rounded-lg px-3 py-2"></div><div><label class="block text-xs font-semibold text-slate-600 mb-1">Pack Size / Volume</label><input type="text" id="admRecSize" placeholder="e.g., 10s or 100ml" class="w-full border rounded-lg px-3 py-2"></div></div>
+        <div class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-semibold text-slate-600 mb-1">Manufacturer / Company *</label><input type="text" id="admRecCompany" required placeholder="e.g., Pfizer, Ernest" class="w-full border rounded-lg px-3 py-2"></div><div><label class="block text-xs font-semibold text-slate-600 mb-1">Country of Origin *</label><input type="text" id="admRecCountry" required placeholder="e.g., Ghana, India, UK" class="w-full border rounded-lg px-3 py-2"></div></div>
+        <div class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-semibold text-slate-600 mb-1">Source / Supplier *</label><input type="text" id="admRecSupplier" required placeholder="e.g., Tobinco Wholesale" class="w-full border rounded-lg px-3 py-2"></div><div><label class="block text-xs font-semibold text-slate-600 mb-1">Ghana FDA Reg #</label><input type="text" id="admRecFda" placeholder="FDA/SD..." class="w-full border rounded-lg px-3 py-2 uppercase"></div></div>
+        <div class="grid grid-cols-3 gap-2"><div><label class="block text-xs font-semibold text-slate-600 mb-1">Batch # *</label><input type="text" id="admRecBatch" required class="w-full border rounded-lg px-3 py-2"></div><div><label class="block text-xs font-semibold text-slate-600 mb-1">Date Bought *</label><input type="date" id="admRecBought" required class="w-full border rounded-lg px-3 py-2"></div><div><label class="block text-xs font-semibold text-slate-600 mb-1">Expiry *</label><input type="date" id="admRecExp" required class="w-full border rounded-lg px-3 py-2"></div></div>
+        <div class="grid grid-cols-3 gap-2"><div><label class="block text-xs font-semibold text-slate-600 mb-1">Cost *</label><input type="number" step="0.01" id="admRecCost" required class="w-full border rounded-lg px-3 py-2"></div><div><label class="block text-xs font-semibold text-slate-600 mb-1">Sell *</label><input type="number" step="0.01" id="admRecPrice" required class="w-full border rounded-lg px-3 py-2"></div><div><label class="block text-xs font-semibold text-slate-600 mb-1">Qty *</label><input type="number" min="1" id="admRecQty" required class="w-full border rounded-lg px-3 py-2"></div></div>
+        <div class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-semibold text-slate-600 mb-1">Storage</label><select id="admRecStorage" class="w-full border rounded-lg px-3 py-2 bg-white"><option>Room Temp (15-25°C)</option><option>Cool Dry Place</option><option>Fridge (2-8°C)</option></select></div><div><label class="block text-xs font-semibold text-slate-600 mb-1">Dispensing Type</label><select id="admRecRx" class="w-full border rounded-lg px-3 py-2 bg-white"><option>OTC (Over the Counter)</option><option>Prescription Only (Rx)</option><option>Herbal / Supplement</option></select></div></div>
+        <label class="flex items-center gap-2 text-xs bg-green-50 border border-green-200 p-2.5 rounded-lg"><input type="checkbox" id="admRecSer"> <span>Assign unique <strong>Serial #</strong> to each unit</span></label>
+        <div class="flex justify-end gap-2 pt-2"><button type="button" onclick="document.getElementById('admReceiveModal').classList.add('hidden')" class="px-4 py-2 text-xs bg-slate-100 rounded-lg">Cancel</button><button type="submit" class="px-4 py-2 text-xs bg-green-700 text-white rounded-lg font-semibold">Save Record</button></div>
       </form>
+    </div>
+  </div>
+
+  <div id="admDetailModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-md w-full p-6 shadow-xl max-h-[90vh] overflow-y-auto space-y-3">
+      <div class="flex justify-between items-center border-b pb-2"><h3 class="font-bold text-base text-green-900">Full Drug Tracking Card</h3><button onclick="document.getElementById('admDetailModal').classList.add('hidden')" class="text-slate-500 font-bold">✕</button></div>
+      <div id="admDetailBody" class="text-xs space-y-2"></div>
     </div>
   </div>
 
@@ -237,26 +249,70 @@
     const LOCATIONS = ['Main Storeroom','Pharmacy Counter Shelf','Mothercare & Diapers Aisle','Cosmetics & Toiletries Shelf','Cleaning & Disinfectants Bay','Fridge'];
 
     function jqpLogoSVG(size=56){
-      return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#15803d" stroke-width="4"/>
-        <rect x="30" y="16" width="14" height="28" rx="7" fill="#15803d" transform="rotate(-24 37 30)"/>
-        <rect x="55" y="16" width="14" height="28" rx="7" fill="#dc2626" transform="rotate(24 62 30)"/>
-        <path d="M45 42 h10 M50 37 v10 M37 45 h6 M40 42 v6" stroke="#15803d" stroke-width="3" stroke-linecap="round"/>
-        <path d="M68 44 L73 44 L76 35 L80 51 L83 44 L89 44" fill="none" stroke="#15803d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <text x="50" y="69" text-anchor="middle" font-size="21" font-weight="900" fill="#dc2626" font-family="sans-serif">JQP</text>
-        <path d="M22 68 Q26 83 50 85 Q72 84 82 72 Q70 76 50 76 Q32 76 26 65 Z" fill="#15803d"/>
-      </svg>`;
+      return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#15803d" stroke-width="4"/><rect x="30" y="16" width="14" height="28" rx="7" fill="#15803d" transform="rotate(-24 37 30)"/><rect x="55" y="16" width="14" height="28" rx="7" fill="#dc2626" transform="rotate(24 62 30)"/><path d="M45 42 h10 M50 37 v10 M37 45 h6 M40 42 v6" stroke="#15803d" stroke-width="3" stroke-linecap="round"/><path d="M68 44 L73 44 L76 35 L80 51 L83 44 L89 44" fill="none" stroke="#15803d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><text x="50" y="69" text-anchor="middle" font-size="21" font-weight="900" fill="#dc2626" font-family="sans-serif">JQP</text><path d="M22 68 Q26 83 50 85 Q72 84 82 72 Q70 76 50 76 Q32 76 26 65 Z" fill="#15803d"/></svg>`;
     }
     document.getElementById('splashLogo').innerHTML = jqpLogoSVG(115);
     document.getElementById('admLockLogo').innerHTML = jqpLogoSVG(68);
     document.getElementById('admHdrLogo').innerHTML = jqpLogoSVG(38);
     setTimeout(()=>{ const s=document.getElementById('splashScreen'); s.style.opacity='0'; setTimeout(()=>s.remove(),700); }, 2500);
 
+    // INSTALL APP & PUSH NOTIFICATIONS
+    let deferredPrompt = null;
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    if(isStandalone) document.querySelectorAll('.install-btn').forEach(b=>b.classList.add('hidden'));
+    window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; });
+    window.addEventListener('appinstalled', () => { deferredPrompt = null; document.querySelectorAll('.install-btn').forEach(b=>b.classList.add('hidden')); });
+    async function triggerInstall(){
+      if(deferredPrompt){ deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt=null; return; }
+      if(/iPhone|iPad|iPod/i.test(navigator.userAgent)) alert('On iPhone: Tap Share (box with arrow) at the bottom of Safari ➔ "Add to Home Screen".');
+      else alert('Tap Chrome menu (⋮ top right) ➔ "Install app" or "Add to Home screen".');
+    }
+
+    function urlBase64ToUint8Array(b64){ const p='='.repeat((4-b64.length%4)%4), raw=atob((b64+p).replace(/-/g,'+').replace(/_/g,'/')); return Uint8Array.from([...raw].map(c=>c.charCodeAt(0))); }
+    function updateNotifUI(){
+      const granted = ('Notification' in window) && Notification.permission === 'granted';
+      document.querySelectorAll('.notif-btn').forEach(b => { b.textContent = granted ? '🔔 Alerts On' : '🔔 Enable Alerts'; });
+    }
+    updateNotifUI();
+
+    async function enableNotifications(role){
+      if(!('Notification' in window)) return alert('Notifications not supported on this browser.');
+      if(/iPhone|iPad|iPod/i.test(navigator.userAgent) && !isStandalone) return alert('On iPhone, tap "Install App" (Share ➔ Add to Home Screen) FIRST, open from Home Screen, then tap Enable Alerts!');
+      const perm = await Notification.requestPermission();
+      if(perm !== 'granted') return alert('Please allow notifications in phone/browser settings.');
+      const reg = await navigator.serviceWorker?.ready;
+      if(reg){
+        reg.showNotification('JQP Owner Alerts Active', { body:'You will be notified of store sales, attendance & missing stock.', icon:'./icon-512.png' });
+        const vapid = getDB().settings.vapidPublicKey;
+        if(vapid && reg.pushManager){
+          try{
+            const sub = await reg.pushManager.subscribe({ userVisibleOnly:true, applicationServerKey:urlBase64ToUint8Array(vapid) });
+            const sj = sub.toJSON();
+            await mutateDB(db => { db.pushSubs=(db.pushSubs||[]).filter(x=>x.sub?.endpoint!==sj.endpoint); db.pushSubs.push({role,sub:sj,addedAt:new Date().toISOString()}); });
+          }catch(e){ console.warn(e); }
+        }
+      }
+      updateNotifUI();
+    }
+
+    let lastCounts = null;
+    async function notifyOwnerChanges(db){
+      if(!lastCounts){ lastCounts={ s:db.sales.length, a:db.attendance.length, al:db.aiAlerts.length }; return; }
+      if(('Notification' in window) && Notification.permission==='granted'){
+        const reg = await navigator.serviceWorker?.ready;
+        const pushNote = (title, body) => reg ? reg.showNotification(title, { body, icon:'./icon-512.png', data:{url:'./admin-app.html'} }) : new Notification(title, { body });
+        if(db.sales.length > lastCounts.s && db.sales[0]) pushNote('💳 New Sale at JQP!', `${db.sales[0].employee}: ${db.settings.currency} ${db.sales[0].total.toFixed(2)} (${db.sales[0].method})`);
+        if(db.attendance.length > lastCounts.a && db.attendance[0]) pushNote('🕒 Staff Sign-In', `${db.attendance[0].empName} reported at ${db.attendance[0].signInTimeGhana} GMT (${db.attendance[0].earlyOrLateText})`);
+        if(db.aiAlerts.length > lastCounts.al && db.aiAlerts[0]) pushNote('🚨 Needed Drug Alert', db.aiAlerts[0].message);
+      }
+      lastCounts={ s:db.sales.length, a:db.attendance.length, al:db.aiAlerts.length };
+    }
+
     function addDays(d){ const dt=new Date(); dt.setDate(dt.getDate()+d); return dt.toISOString().split('T')[0]; }
     const defaultDB = {
-      settings: { storeName:'JULIQUINES PHARMACY', phones:'0558379909 / 0503350760', email:'Juliquinespharmacy@yahoo.com', website:'Juliquinesgroups.com', currency:'GH₵', reportTime:'07:30', closeTime:'20:00', adminPin:'1234', adminAiName:'Juliet', empAiName:'JQP Health AI', geminiKey:'' },
+      settings: { storeName:'JULIQUINES PHARMACY', phones:'0558379909 / 0503350760', email:'Juliquinespharmacy@yahoo.com', website:'Juliquinesgroups.com', currency:'GH₵', reportTime:'07:30', closeTime:'20:00', adminPin:'1234', adminAiName:'Juliet', empAiName:'JQP Health AI', geminiKey:'', vapidPublicKey:'' },
       employees: [{ id:'EMP-001', name:'Kwame Mensah', ghanaCard:'GHA-728491023-4', whatsapp:'0244123456', phone:'0209876543', secretCode:'5588' }],
-      attendance: [], batches: [], sales: [], spotChecks: [], auditLogs: [], aiAlerts: [], serialCounter: 100
+      attendance: [], batches: [], sales: [], soldHistory: [], spotChecks: [], auditLogs: [], aiAlerts: [], pushSubs: [], serialCounter: 100
     };
 
     const bc = ('BroadcastChannel' in window) ? new BroadcastChannel('jqp_live_channel') : null;
@@ -274,129 +330,97 @@
           sbClient=window.supabase.createClient(cfg.url, cfg.key);
           const { data, error }=await sbClient.from('jqp_store').select('data').eq('id','main').maybeSingle();
           if(error) throw error;
-          if(data && data.data){ localStorage.setItem(STORAGE_KEY, JSON.stringify(data.data)); }
+          if(data && data.data){ localStorage.setItem(STORAGE_KEY, JSON.stringify(data.data)); lastCounts={ s:(data.data.sales||[]).length, a:(data.data.attendance||[]).length, al:(data.data.aiAlerts||[]).length }; }
           else { await sbClient.from('jqp_store').upsert({ id:'main', data:getDB() }); }
           sbClient.channel('jqp-adm-rt').on('postgres_changes',{ event:'*', schema:'public', table:'jqp_store', filter:'id=eq.main' }, p=>{
-            if(p.new && p.new.data){ localStorage.setItem(STORAGE_KEY, JSON.stringify(p.new.data)); renderAdminAll(); }
+            if(p.new && p.new.data){ localStorage.setItem(STORAGE_KEY, JSON.stringify(p.new.data)); notifyOwnerChanges(p.new.data); renderAdminAll(); }
           }).subscribe();
-          l.innerHTML='<span class="text-emerald-600 font-semibold">🟢 Live Cloud</span>'; b.textContent='🟢 Live Cloud';
-          errBox.classList.add('hidden');
+          l.innerHTML='<span class="text-emerald-600 font-semibold">🟢 Live Cloud</span>'; b.textContent='🟢 Live Cloud'; errBox.classList.add('hidden');
           if(!document.getElementById('adminMain').classList.contains('hidden')) renderAdminAll();
         } catch(err){
           l.innerHTML='<span class="text-red-600 font-semibold">🔴 Cloud Error</span>'; b.textContent='🔴 Sync Error';
-          errBox.textContent=`Cloud Error: ${err.message || 'Check Supabase URL & Key'}`;
-          errBox.classList.remove('hidden');
+          errBox.textContent=`Cloud Error: ${err.message||'Check keys'}`; errBox.classList.remove('hidden');
         }
       } else { l.textContent='🟡 Local Sync'; b.textContent='🟡 Local'; }
     }
-    function connectAdmCloud(){
-      const url=cleanUrl(document.getElementById('setSbUrl').value), key=cleanKey(document.getElementById('setSbKey').value);
-      if(!url.startsWith('https://')||!key) return alert('Enter a valid Supabase URL (https://...) & Publishable/Anon Key.');
-      localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify({url,key})); location.reload();
-    }
-    function copyEmpCloudLink(){
-      const cfg=getCloudCfg(); if(!cfg) return alert('Save Supabase URL & Key first.');
-      const empUrl = location.href.replace('admin-app.html','employee-app.html').split('?')[0] + `?sbUrl=${encodeURIComponent(cfg.url)}&sbKey=${encodeURIComponent(cfg.key)}`;
-      navigator.clipboard?.writeText(empUrl);
-      prompt('Send this live link to the Employee App in Ghana:', empUrl);
-    }
+    function connectAdmCloud(){ const url=cleanUrl(document.getElementById('setSbUrl').value), key=cleanKey(document.getElementById('setSbKey').value); if(!url.startsWith('https://')||!key) return alert('Enter valid URL & Key.'); localStorage.setItem(CLOUD_CFG_KEY,JSON.stringify({url,key})); location.reload(); }
+    function copyEmpCloudLink(){ const cfg=getCloudCfg(); if(!cfg) return alert('Save Supabase URL & Key first.'); const empUrl=location.href.replace('admin-app.html','employee-app.html').split('?')[0]+`?sbUrl=${encodeURIComponent(cfg.url)}&sbKey=${encodeURIComponent(cfg.key)}`; navigator.clipboard?.writeText(empUrl); prompt('Send this live link to Employee App in Ghana:',empUrl); }
 
-    function getDB(){ let r=localStorage.getItem(STORAGE_KEY); if(!r){ localStorage.setItem(STORAGE_KEY,JSON.stringify(defaultDB)); return JSON.parse(JSON.stringify(defaultDB)); } return JSON.parse(r); }
+    function getDB(){ let r=localStorage.getItem(STORAGE_KEY); if(!r){ localStorage.setItem(STORAGE_KEY,JSON.stringify(defaultDB)); return JSON.parse(JSON.stringify(defaultDB)); } const d=JSON.parse(r); d.soldHistory=d.soldHistory||[]; d.pushSubs=d.pushSubs||[]; return d; }
     async function mutateDB(fn){
       let db=getDB();
       if(sbClient){ const {data}=await sbClient.from('jqp_store').select('data').eq('id','main').maybeSingle(); if(data&&data.data) db=data.data; }
-      fn(db); localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+      db.soldHistory=db.soldHistory||[]; db.pushSubs=db.pushSubs||[]; fn(db); localStorage.setItem(STORAGE_KEY,JSON.stringify(db));
       if(bc) bc.postMessage('sync');
-      if(sbClient) await sbClient.from('jqp_store').upsert({ id:'main', data:db, updated_at:new Date().toISOString() });
+      if(sbClient) await sbClient.from('jqp_store').upsert({id:'main',data:db,updated_at:new Date().toISOString()});
       return db;
     }
 
     function esc(s){ return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
     function fmtUSA(iso){ return new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}).format(new Date(iso)); }
     function fmtGH(iso){ return new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Accra',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(iso)); }
-
-    function updateClocks(){
-      const n=new Date();
-      document.getElementById('clockGhana').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Accra',hour:'2-digit',minute:'2-digit',hour12:false}).format(n)+' GMT';
-      document.getElementById('clockUSA').textContent=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit'}).format(n);
-    }
+    function updateClocks(){ const n=new Date(); document.getElementById('clockGhana').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Accra',hour:'2-digit',minute:'2-digit',hour12:false}).format(n)+' GMT'; document.getElementById('clockUSA').textContent=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit'}).format(n); }
     setInterval(updateClocks,10000); updateClocks(); initCloudSync();
 
-    function unlockAdmin(e){
-      e.preventDefault(); if(document.getElementById('adminPinInput').value!==getDB().settings.adminPin) return alert('Incorrect PIN.');
-      document.getElementById('adminLock').classList.add('hidden'); document.getElementById('adminMain').classList.remove('hidden');
-      document.getElementById('adminPinInput').value='';
-      renderAdminAll();
-      if(!document.getElementById('julietChatLog').innerHTML.trim()) askJuliet('Give me a full report of what is happening today', true);
-    }
+    function unlockAdmin(e){ e.preventDefault(); if(document.getElementById('adminPinInput').value!==getDB().settings.adminPin) return alert('Incorrect PIN.'); document.getElementById('adminLock').classList.add('hidden'); document.getElementById('adminMain').classList.remove('hidden'); document.getElementById('adminPinInput').value=''; renderAdminAll(); if(!document.getElementById('julietChatLog').innerHTML.trim()) askJuliet('Give me a full report of what is happening today',true); }
     function lockAdmin(){ document.getElementById('adminMain').classList.add('hidden'); document.getElementById('adminLock').classList.remove('hidden'); }
-    function switchAdmTab(t){
-      ['juliet','overview','attendance','sales','inventory','spots','settings'].forEach(x=>{
-        document.getElementById(`admView-${x}`).classList.add('hidden');
-        document.getElementById(`admNav-${x}`).classList.remove('bg-green-700','text-white');
-        document.getElementById(`admNav-${x}`).classList.add('text-slate-600');
-      });
-      document.getElementById(`admView-${t}`).classList.remove('hidden');
-      document.getElementById(`admNav-${t}`).classList.add('bg-green-700','text-white');
-      document.getElementById(`admNav-${t}`).classList.remove('text-slate-600');
-    }
+    function switchAdmTab(t){ ['juliet','overview','inventory','sales','attendance','spots','settings'].forEach(x=>{ document.getElementById(`admView-${x}`).classList.add('hidden'); document.getElementById(`admNav-${x}`).classList.remove('bg-green-700','text-white'); document.getElementById(`admNav-${x}`).classList.add('text-slate-600'); }); document.getElementById(`admView-${t}`).classList.remove('hidden'); document.getElementById(`admNav-${t}`).classList.add('bg-green-700','text-white'); document.getElementById(`admNav-${t}`).classList.remove('text-slate-600'); }
 
-    function renameAdminAI(){ const n=prompt('Rename Admin AI:', getDB().settings.adminAiName||'Juliet'); if(n&&n.trim()) mutateDB(db=>{db.settings.adminAiName=n.trim();}).then(()=>renderAdminAll()); }
+    function renameAdminAI(){ const n=prompt('Rename Admin AI:',getDB().settings.adminAiName||'Juliet'); if(n&&n.trim()) mutateDB(db=>{db.settings.adminAiName=n.trim();}).then(()=>renderAdminAll()); }
     function speakJuliet(txt){ if('speechSynthesis' in window&&txt){ window.speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(txt.replace(/[*#]/g,'')); u.lang='en-US'; window.speechSynthesis.speak(u); } }
     function julietVoiceAsk(){
       const SR=window.SpeechRecognition||window.webkitSpeechRecognition, btn=document.getElementById('julietMicBtn');
-      if(!SR) return alert('Voice requires Chrome/Edge over https:// or localhost.');
+      if(!SR) return alert('Voice requires Chrome/Edge.');
       if(julietRec){ julietRec.stop(); return; }
       const r=new SR(); julietRec=r; r.lang='en-US'; r.interimResults=true; btn.textContent='🛑 Listening...';
       r.onresult=e=>{ document.getElementById('julietInput').value=Array.from(e.results).map(x=>x[0].transcript).join(''); };
-      r.onend=()=>{ julietRec=null; btn.textContent='🎙️ Talk to Juliet'; const q=document.getElementById('julietInput').value.trim(); if(q) askJuliet(q,false,true); };
-      r.onerror=()=>{ julietRec=null; btn.textContent='🎙️ Talk to Juliet'; };
-      r.start();
+      r.onend=()=>{ julietRec=null; btn.textContent='🎙️ Talk'; const q=document.getElementById('julietInput').value.trim(); if(q) askJuliet(q,false,true); };
+      r.onerror=()=>{ julietRec=null; btn.textContent='🎙️ Talk'; }; r.start();
     }
 
     async function askJuliet(question, silentInit=false, autoSpeak=false){
-      if(!question||!question.trim()) return;
-      document.getElementById('julietInput').value='';
+      if(!question||!question.trim()) return; document.getElementById('julietInput').value='';
       const db=getDB(), aiName=db.settings.adminAiName||'Juliet', cur=db.settings.currency, log=document.getElementById('julietChatLog');
       if(!silentInit) log.innerHTML+=`<div class="text-right"><span class="inline-block bg-green-700 text-white px-3 py-1.5 rounded-xl text-xs">${esc(question)}</span></div>`;
-
-      const todayGH=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Accra'}).format(new Date());
-      const todayAtt=db.attendance.filter(a=>a.ghanaDate===todayGH), onDuty=todayAtt.filter(a=>!a.signOutTimeGhana);
-      const rev=db.sales.reduce((s,x)=>s+x.total,0), prof=db.sales.reduce((s,x)=>s+x.profit,0);
-      const lowStock=db.batches.filter(b=>b.qty<=5), missingDemand=db.aiAlerts.filter(a=>!a.resolved), spotIssues=db.spotChecks.filter(s=>s.status==='done'&&s.variance!==0);
-
+      const todayGH=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Accra'}).format(new Date()), todayAtt=db.attendance.filter(a=>a.ghanaDate===todayGH), onDuty=todayAtt.filter(a=>!a.signOutTimeGhana);
+      const rev=db.sales.reduce((s,x)=>s+x.total,0), prof=db.sales.reduce((s,x)=>s+x.profit,0), lowStock=db.batches.filter(b=>b.qty<=5), missingDemand=db.aiAlerts.filter(a=>!a.resolved), spotIssues=db.spotChecks.filter(s=>s.status==='done'&&s.variance!==0);
       let reply='';
       if(db.settings.geminiKey&&!silentInit){
         try{
-          const snap=JSON.stringify({store:db.settings.storeName,productCount:db.batches.length,salesCount:db.sales.length,revenue:rev,profit:prof,sales:db.sales.slice(0,10),attendanceToday:todayAtt,lowStock:lowStock.map(b=>({name:b.name,qty:b.qty})),missingDemand,spotIssues});
-          const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(db.settings.geminiKey)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:`You are ${aiName}, loyal AI store manager for the Owner in the USA monitoring Juliquines Pharmacy in Ghana. Store data: ${snap}. Answer clearly: ${question}`}]}]})});
+          const snap=JSON.stringify({store:db.settings.storeName,batches:db.batches,soldHistory:db.soldHistory.slice(0,25),salesCount:db.sales.length,revenue:rev,profit:prof,attendanceToday:todayAtt,missingDemand,spotIssues});
+          const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(db.settings.geminiKey)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:`You are ${aiName}, AI store manager for Owner in USA monitoring Juliquines Pharmacy Ghana. Data:${snap}. Answer: ${question}`}]}]})});
           const data=await res.json(); reply=data?.candidates?.[0]?.content?.parts?.map(p=>p.text).join('')||'';
         }catch(e){}
       }
       if(!reply){
         const q=question.toLowerCase();
-        const duty=todayAtt.length?todayAtt.map(a=>`• ${a.empName} reported at ${a.signInTimeGhana} GMT (${a.earlyOrLateText}) — ${a.signOutTimeGhana?'Out '+a.signOutTimeGhana:'ON DUTY'}`).join('\n'):'• Nobody has signed in yet today.';
-        const sales=db.sales.length?`${db.sales.length} sale(s) totaling ${cur} ${rev.toFixed(2)} (Profit: ${cur} ${prof.toFixed(2)}). Items: ${db.sales.slice(0,4).map(s=>s.itemsSummary).join(' | ')}`:'No sales recorded yet.';
-        const needed=[...missingDemand.map(m=>`• URGENT CUSTOMER DEMAND (Not in store): ${m.drugName} for "${m.symptom}"`),...lowStock.map(l=>`• Low Stock: ${l.name} (${l.qty} left)`),...spotIssues.map(sp=>`• Spot-Check Shortage: ${sp.name} (${sp.variance})`)].join('\n')||(db.batches.length===0?'• Store inventory is currently empty. Add products in Inventory tab.':'• All stock & demand look good.');
-        if(q.includes('duty')||q.includes('report')||q.includes('time')||q.includes('staff')) reply=`Staff report for ${todayGH}:\n${duty}`;
-        else if(q.includes('sale')||q.includes('drug')||q.includes('money')) reply=`Sales update:\n${sales}`;
-        else if(q.includes('need')||q.includes('miss')||q.includes('alert')) reply=`Needed at Juliquines Pharmacy:\n${needed}`;
-        else reply=`Hello Boss! I'm ${aiName}.\n\n💰 SALES: ${sales}\n\n🕒 STAFF ON DUTY (${onDuty.length} active):\n${duty}\n\n⚠️ NEEDED & ALERTS:\n${needed}`;
+        const duty=todayAtt.length?todayAtt.map(a=>`• ${a.empName} at ${a.signInTimeGhana} GMT (${a.earlyOrLateText}) — ${a.signOutTimeGhana?'Out '+a.signOutTimeGhana:'ON DUTY'}`).join('\n'):'• Nobody signed in yet today.';
+        const sales=db.sales.length?`${db.sales.length} sale(s) totaling ${cur} ${rev.toFixed(2)} (Profit: ${cur} ${prof.toFixed(2)}).`:'No sales yet.';
+        const needed=[...missingDemand.map(m=>`• URGENT: ${m.drugName} for "${m.symptom}"`),...lowStock.map(l=>`• Low: ${l.name} (${l.qty} left)`),...spotIssues.map(sp=>`• Spot Shortage: ${sp.name} (${sp.variance})`)].join('\n')||(db.batches.length===0?'• Store empty.':'• Stock looks good.');
+        const origin=db.batches.filter(b=>(b.country||'').toLowerCase().includes(q)||(b.company||'').toLowerCase().includes(q)||(b.supplier||'').toLowerCase().includes(q));
+        if(origin.length) reply=`Found ${origin.length} batch(es):\n`+origin.map(b=>`• ${b.name} (${b.company||'N/A'}, ${b.country||'N/A'}) from ${b.supplier||'N/A'} bought ${b.dateBought||'N/A'} (${b.qty} left)`).join('\n');
+        else if(q.includes('duty')||q.includes('report')||q.includes('time')) reply=`Staff report (${todayGH}):\n${duty}`;
+        else if(q.includes('sale')||q.includes('drug')||q.includes('money')) reply=`Sales:\n${sales}`;
+        else if(q.includes('need')||q.includes('miss')||q.includes('alert')) reply=`Needed:\n${needed}`;
+        else reply=`Hello Boss! I'm ${aiName}.\n\n💰 SALES: ${sales}\n\n🕒 STAFF ON DUTY (${onDuty.length}):\n${duty}\n\n⚠️ NEEDED:\n${needed}`;
       }
-      lastJulietMsg=reply;
-      log.innerHTML+=`<div class="bg-white border border-green-200 rounded-xl p-3 text-xs space-y-1.5"><div class="flex justify-between items-center"><strong class="text-green-800">🤖 ${esc(aiName)}</strong><button onclick="speakJuliet(lastJulietMsg)" class="text-[11px] bg-slate-100 px-2 py-0.5 rounded">🔊 Speak</button></div><div class="whitespace-pre-wrap text-slate-700">${esc(reply)}</div></div>`;
-      log.scrollTop=log.scrollHeight;
-      if(autoSpeak) speakJuliet(reply);
+      lastJulietMsg=reply; log.innerHTML+=`<div class="bg-white border border-green-200 rounded-xl p-3 text-xs space-y-1.5"><div class="flex justify-between items-center"><strong class="text-green-800">🤖 ${esc(aiName)}</strong><button onclick="speakJuliet(lastJulietMsg)" class="text-[11px] bg-slate-100 px-2 py-0.5 rounded">🔊 Speak</button></div><div class="whitespace-pre-wrap text-slate-700">${esc(reply)}</div></div>`;
+      log.scrollTop=log.scrollHeight; if(autoSpeak) speakJuliet(reply);
     }
 
     function resolveAlert(id){ mutateDB(db=>{ const a=db.aiAlerts.find(x=>x.id===id); if(a) a.resolved=true; }).then(()=>renderAdminAll()); }
+    function showDrugDetails(id){
+      const db=getDB(), b=db.batches.find(x=>x.id===id), cur=db.settings.currency; if(!b) return;
+      const sold=(db.soldHistory||[]).filter(s=>s.batchNo===b.batchNo&&s.name===b.name);
+      document.getElementById('admDetailBody').innerHTML=`<div class="bg-green-50 p-3 rounded-lg border border-green-200"><p class="font-bold text-sm text-green-900">${esc(b.name)}</p><p>${esc(b.category)} • ${esc(b.rxType||'OTC')} • ${esc(b.storage||'Room Temp')}</p></div><div class="grid grid-cols-2 gap-2 bg-slate-50 p-3 rounded-lg border"><div><strong>Weight:</strong> ${esc(b.weight||'—')}</div><div><strong>Size:</strong> ${esc(b.size||'—')}</div><div><strong>Company:</strong> ${esc(b.company||'—')}</div><div><strong>Country:</strong> ${esc(b.country||'—')}</div><div><strong>Supplier:</strong> ${esc(b.supplier||'—')}</div><div><strong>FDA #:</strong> ${esc(b.fdaNo||'—')}</div><div><strong>Batch:</strong> ${esc(b.batchNo)}</div><div><strong>Location:</strong> ${esc(b.location)}</div><div><strong>Date Bought:</strong> ${esc(b.dateBought||'—')}</div><div><strong>Expiry:</strong> ${esc(b.expiry)}</div><div><strong>Cost/Sell:</strong> ${cur} ${Number(b.cost).toFixed(2)} / ${cur} ${Number(b.price).toFixed(2)}</div><div><strong>Qty:</strong> ${b.qty}</div></div>${b.isSerialized?`<div class="p-2 border rounded"><strong>Serials:</strong> <span class="font-mono">${b.serials.join(', ')||'None'}</span></div>`:''}<div><p class="font-bold mb-1">Sold Units (${sold.length}):</p>${sold.map(s=>`<div class="p-2 bg-blue-50 rounded mb-1">Sold ${s.qty}x ${s.serial?`[SN:${esc(s.serial)}]`:''} on <strong>${esc(s.dateSold)}</strong></div>`).join('')||'<p class="text-slate-400">None sold yet.</p>'}</div>`;
+      document.getElementById('admDetailModal').classList.remove('hidden');
+    }
 
     function renderAdminAll(){
       const db=getDB(), cur=db.settings.currency, aiName=db.settings.adminAiName||'Juliet';
       document.getElementById('admAiNavName').textContent=aiName; document.getElementById('admAiTitle').textContent=aiName;
       document.getElementById('admStoreTitle').textContent=`${db.settings.storeName} — Owner App`;
       document.getElementById('admStoreContact').textContent=`${db.settings.phones} • ${db.settings.email} • ${db.settings.website}`;
-
       const rev=db.sales.reduce((s,x)=>s+x.total,0), prof=db.sales.reduce((s,x)=>s+x.profit,0);
       document.getElementById('admRev').textContent=`${cur} ${rev.toFixed(2)}`; document.getElementById('admProfit').textContent=`${cur} ${prof.toFixed(2)}`;
       document.getElementById('admLateCount').textContent=db.attendance.filter(a=>a.statusType==='late').length;
@@ -404,81 +428,43 @@
 
       const activeAlerts=db.aiAlerts.filter(a=>!a.resolved), badge=document.getElementById('admAlertBadge');
       badge.textContent=activeAlerts.length; badge.classList.toggle('hidden',activeAlerts.length===0);
-      document.getElementById('admImportantAlerts').innerHTML=[
-        ...activeAlerts.map(a=>`<div class="p-2.5 bg-red-50 border border-red-200 rounded-lg space-y-1"><p class="font-bold text-red-900">🛒 Needed: ${esc(a.drugName)}</p><p class="text-red-800">${esc(a.message)}</p><button onclick="resolveAlert(${a.id})" class="text-[11px] bg-white border border-red-300 px-2 py-0.5 rounded text-red-700">Mark Handled</button></div>`),
-        ...db.batches.filter(b=>b.qty<=5).map(b=>`<div class="p-2.5 bg-amber-50 border border-amber-200 rounded-lg text-amber-900">⚠️ Low Stock: <strong>${esc(b.name)}</strong> (${b.qty} left)</div>`)
-      ].join('')||(db.batches.length===0?'<p class="text-slate-500">Inventory is empty. Go to Inventory tab to add products.</p>':'<p class="text-slate-400">No urgent alerts.</p>');
+      document.getElementById('admImportantAlerts').innerHTML=[...activeAlerts.map(a=>`<div class="p-2.5 bg-red-50 border border-red-200 rounded-lg space-y-1"><p class="font-bold text-red-900">🛒 Needed: ${esc(a.drugName)}</p><p class="text-red-800">${esc(a.message)}</p><button onclick="resolveAlert(${a.id})" class="text-[11px] bg-white border border-red-300 px-2 py-0.5 rounded text-red-700">Mark Handled</button></div>`),...db.batches.filter(b=>b.qty<=5).map(b=>`<div class="p-2.5 bg-amber-50 border border-amber-200 rounded-lg text-amber-900">⚠️ Low Stock: <strong>${esc(b.name)}</strong> (${b.qty} left)</div>`)].join('')||'<p class="text-slate-400">No urgent alerts.</p>';
 
       document.getElementById('admAuditStream').innerHTML=db.auditLogs.slice(0,25).map(l=>`<div class="py-2 flex justify-between gap-4"><div><span class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-green-50 text-green-800 mr-1">${esc(l.action)}</span><span class="font-semibold text-xs">[${esc(l.user)}]</span> ${esc(l.details)}</div><div class="text-right text-[11px] text-slate-400 whitespace-nowrap"><div>🇬🇭 ${fmtGH(l.time)}</div><div>🇺🇸 ${fmtUSA(l.time)}</div></div></div>`).join('')||'<p class="text-slate-400 py-4 text-center">No logs yet.</p>';
 
-      document.getElementById('admAttendanceList').innerHTML=db.attendance.map(a=>{
-        const bc=a.statusType==='late'?'bg-red-100 text-red-800':(a.statusType==='early'?'bg-emerald-100 text-emerald-800':'bg-blue-100 text-blue-800');
-        return `<div class="p-3 rounded-xl border ${a.statusType==='late'?'border-red-200 bg-red-50/40':'bg-white'} flex flex-wrap items-center justify-between gap-3"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-lg bg-green-100 text-green-800 flex items-center justify-center text-xs font-bold">ID</div><div><p class="font-bold">${esc(a.empName)} (${esc(a.empId)})</p><p class="text-xs text-slate-600">🇬🇭 ${esc(a.ghanaDate)} ${esc(a.signInTimeGhana)} GMT • 🇺🇸 ${fmtUSA(a.signInISO)}</p><p class="text-[11px] text-slate-500">${a.signOutTimeGhana?`Clocked Out: ${esc(a.signOutTimeGhana)} (${esc(a.earlyLeaveText)})`:'Currently On Duty'}</p></div></div><span class="text-xs font-bold px-3 py-1 rounded-full ${bc}">${esc(a.earlyOrLateText)}</span></div>`;
-      }).join('')||'<p class="text-slate-400">No sign-ins yet.</p>';
-
-      document.getElementById('admEmployeeList').innerHTML=db.employees.map(e=>`<div class="p-3 border rounded-xl bg-slate-50 space-y-1"><div class="flex justify-between items-center"><p class="font-bold">${esc(e.name)}</p><div class="flex items-center gap-2"><span class="text-xs font-mono bg-green-100 text-green-800 px-2 py-0.5 rounded font-bold">${esc(e.id)}</span><button onclick="deleteEmployee('${esc(e.id)}')" class="text-[11px] text-red-600 hover:underline">Remove</button></div></div><p class="text-xs">Ghana Card: <strong>${esc(e.ghanaCard)}</strong></p><p class="text-xs">WhatsApp: <strong>${esc(e.whatsapp)}</strong> • Tel: <strong>${esc(e.phone)}</strong></p><p class="text-xs text-slate-500">Secret Code: <strong>${esc(e.secretCode)}</strong></p></div>`).join('')||'<p class="text-slate-400">No employees registered.</p>';
+      const iq=(document.getElementById('admInvSearch')?.value||'').toLowerCase();
+      document.getElementById('admInvBody').innerHTML=db.batches.filter(b=>b.name.toLowerCase().includes(iq)||(b.country||'').toLowerCase().includes(iq)||(b.company||'').toLowerCase().includes(iq)||(b.supplier||'').toLowerCase().includes(iq)||b.batchNo.toLowerCase().includes(iq)||b.serials.some(s=>s.toLowerCase().includes(iq))).map(b=>`<tr><td class="py-2 pr-3"><p class="font-semibold">${esc(b.name)}</p><p class="text-[11px] text-slate-500">${[b.weight,b.size].filter(Boolean).map(esc).join(' • ')||esc(b.category)}</p></td><td class="py-2 px-3 text-xs"><p><strong>${esc(b.company||'—')}</strong> (${esc(b.country||'—')})</p><p class="text-slate-500">From: ${esc(b.supplier||'—')}</p></td><td class="py-2 px-3 text-xs whitespace-nowrap"><p class="font-mono">${esc(b.batchNo)}</p><p class="text-slate-500">Bought: ${esc(b.dateBought||'—')}</p><p class="text-red-600">Exp: ${esc(b.expiry)}</p></td><td class="py-2 px-3 text-xs"><strong class="${b.qty<=5?'text-amber-600':''}">${b.qty}</strong> • <span class="text-blue-700">${esc(b.location)}</span></td><td class="py-2 px-3 text-xs whitespace-nowrap">${cur} ${Number(b.cost).toFixed(2)} / <strong class="text-green-700">${cur} ${Number(b.price).toFixed(2)}</strong></td><td class="py-2 pl-3 text-right whitespace-nowrap space-x-1"><button onclick="showDrugDetails(${b.id})" class="text-xs bg-slate-100 px-2 py-1 rounded">Details</button><button onclick="restockBatch(${b.id})" class="text-xs bg-blue-50 text-blue-700 px-2 py-1 rounded">+Stock</button><button onclick="updatePrice(${b.id})" class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">Price</button><button onclick="deleteBatch(${b.id})" class="text-xs bg-red-50 text-red-600 px-2 py-1 rounded">Del</button></td></tr>`).join('')||'<tr><td colspan="6" class="py-8 text-center text-slate-400">No drugs added yet.</td></tr>';
 
       document.getElementById('admSalesBody').innerHTML=db.sales.map(s=>`<tr><td class="py-2 pr-3 text-xs whitespace-nowrap">🇬🇭 ${esc(s.ghanaTime)}<br><span class="text-slate-400">🇺🇸 ${fmtUSA(s.iso)}</span></td><td class="py-2 px-3 text-xs"><strong>${esc(s.method)}</strong><br><span class="font-mono text-green-700 font-bold">Tx:${esc(s.txId)}</span></td><td class="py-2 px-3 text-xs"><strong>${esc(s.senderName)}</strong><br>${esc(s.senderPhone)}</td><td class="py-2 px-3 text-xs max-w-[200px]"><span class="font-semibold text-blue-700">${esc(s.orderType)}</span><br>${esc(s.itemsSummary)}</td><td class="py-2 px-3 text-xs">${esc(s.employee)}</td><td class="py-2 pl-3 text-right whitespace-nowrap"><strong>${cur} ${s.total.toFixed(2)}</strong><br><span class="text-xs text-emerald-600">+${cur} ${s.profit.toFixed(2)}</span></td></tr>`).join('')||'<tr><td colspan="6" class="py-6 text-center text-slate-400">No sales yet.</td></tr>';
 
-      document.getElementById('admInvBody').innerHTML=db.batches.map(b=>`<tr><td class="py-2 pr-3"><p class="font-semibold">${esc(b.name)}</p><p class="text-xs text-slate-500">${esc(b.category)} • ${esc(b.batchNo)}</p></td><td class="py-2 px-3"><span class="bg-blue-50 text-blue-800 text-xs px-2 py-0.5 rounded">${esc(b.location)}</span></td><td class="py-2 px-3"><strong class="${b.qty<=5?'text-amber-600':''}">${b.qty}</strong>${b.isSerialized?`<p class="text-[10px] font-mono text-slate-400">${b.serials.join(', ')}</p>`:''}</td><td class="py-2 px-3 text-xs whitespace-nowrap">${cur} ${Number(b.cost).toFixed(2)} / <strong class="text-green-700">${cur} ${Number(b.price).toFixed(2)}</strong></td><td class="py-2 px-3 text-xs">${esc(b.expiry)}</td><td class="py-2 pl-3 text-right whitespace-nowrap space-x-1"><button onclick="restockBatch(${b.id})" class="text-xs bg-blue-50 text-blue-700 px-2 py-1 rounded">+Stock</button><button onclick="updatePrice(${b.id})" class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">Price</button><button onclick="deleteBatch(${b.id})" class="text-xs bg-red-50 text-red-600 px-2 py-1 rounded">Delete</button></td></tr>`).join('')||'<tr><td colspan="6" class="py-8 text-center text-slate-400">No products added yet. Click "+ Add Product / Stock" above to start.</td></tr>';
+      document.getElementById('admSoldLifecycleBody').innerHTML=(db.soldHistory||[]).map(h=>`<tr><td class="py-2 pr-3 text-xs"><strong>${esc(h.name)}</strong><br><span class="text-slate-500">${[h.weight,h.size].filter(Boolean).map(esc).join(' • ')}</span></td><td class="py-2 px-3 text-xs font-mono">${esc(h.batchNo)}${h.serial?`<br><strong class="text-green-700">SN:${esc(h.serial)}</strong>`:` (${h.qty}x)`}</td><td class="py-2 px-3 text-xs"><strong>${esc(h.company||'—')}</strong> (${esc(h.country||'—')})<br><span class="text-slate-500">${esc(h.supplier||'—')}</span></td><td class="py-2 px-3 text-xs whitespace-nowrap">${esc(h.dateBought||'—')}</td><td class="py-2 px-3 text-xs whitespace-nowrap font-semibold text-green-800">${esc(h.dateSold)}</td><td class="py-2 pl-3 text-right text-xs font-bold">${cur} ${Number(h.price*h.qty).toFixed(2)}</td></tr>`).join('')||'<tr><td colspan="6" class="py-6 text-center text-slate-400">No sold drugs logged yet.</td></tr>';
 
+      document.getElementById('admAttendanceList').innerHTML=db.attendance.map(a=>{ const bc=a.statusType==='late'?'bg-red-100 text-red-800':(a.statusType==='early'?'bg-emerald-100 text-emerald-800':'bg-blue-100 text-blue-800'); return `<div class="p-3 rounded-xl border ${a.statusType==='late'?'border-red-200 bg-red-50/40':'bg-white'} flex flex-wrap items-center justify-between gap-3"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-lg bg-green-100 text-green-800 flex items-center justify-center text-xs font-bold">ID</div><div><p class="font-bold">${esc(a.empName)} (${esc(a.empId)})</p><p class="text-xs text-slate-600">🇬🇭 ${esc(a.ghanaDate)} ${esc(a.signInTimeGhana)} GMT • 🇺🇸 ${fmtUSA(a.signInISO)}</p><p class="text-[11px] text-slate-500">${a.signOutTimeGhana?`Out:${esc(a.signOutTimeGhana)} (${esc(a.earlyLeaveText)})`:'On Duty'}</p></div></div><span class="text-xs font-bold px-3 py-1 rounded-full ${bc}">${esc(a.earlyOrLateText)}</span></div>`; }).join('')||'<p class="text-slate-400">No sign-ins yet.</p>';
+      document.getElementById('admEmployeeList').innerHTML=db.employees.map(e=>`<div class="p-3 border rounded-xl bg-slate-50 space-y-1"><div class="flex justify-between items-center"><p class="font-bold">${esc(e.name)}</p><div class="flex items-center gap-2"><span class="text-xs font-mono bg-green-100 text-green-800 px-2 py-0.5 rounded font-bold">${esc(e.id)}</span><button onclick="deleteEmployee('${esc(e.id)}')" class="text-[11px] text-red-600 hover:underline">Remove</button></div></div><p class="text-xs">Ghana Card: <strong>${esc(e.ghanaCard)}</strong></p><p class="text-xs">WhatsApp: <strong>${esc(e.whatsapp)}</strong> • Tel: <strong>${esc(e.phone)}</strong></p><p class="text-xs text-slate-500">Secret Code: <strong>${esc(e.secretCode)}</strong></p></div>`).join('')||'<p class="text-slate-400">No employees.</p>';
       document.getElementById('admSpotSelect').innerHTML=db.batches.filter(b=>b.qty>0).map(b=>`<option value="${b.id}">${esc(b.name)} | ${esc(b.location)} (${b.qty})</option>`).join('')||'<option value="">Add products first</option>';
-      document.getElementById('admSpotResults').innerHTML=db.spotChecks.slice().reverse().map(sc=>sc.status==='pending'?`<div class="p-3 bg-amber-50 border rounded-xl text-xs">⏳ Waiting: <strong>${esc(sc.name)}</strong> (${esc(sc.location)})</div>`:`<div class="p-3 rounded-xl border ${sc.variance===0?'bg-emerald-50 border-emerald-200':'bg-red-50 border-red-200'} flex justify-between items-center"><div><p class="font-bold">${esc(sc.name)}</p><p class="text-xs">Expected:${sc.expectedQty} | Counted:${sc.countedQty} (${esc(sc.countedBy)})</p></div><span class="text-xs font-bold px-2.5 py-1 rounded-full ${sc.variance===0?'bg-emerald-200':'bg-red-200 text-red-900'}">${sc.variance===0?'MATCHED':`${sc.variance} MISSING`}</span></div>`).join('')||'<p class="text-slate-400">No spot checks sent.</p>';
+      document.getElementById('admSpotResults').innerHTML=db.spotChecks.slice().reverse().map(sc=>sc.status==='pending'?`<div class="p-3 bg-amber-50 border rounded-xl text-xs">⏳ Waiting: <strong>${esc(sc.name)}</strong> (${esc(sc.location)})</div>`:`<div class="p-3 rounded-xl border ${sc.variance===0?'bg-emerald-50 border-emerald-200':'bg-red-50 border-red-200'} flex justify-between items-center"><div><p class="font-bold">${esc(sc.name)}</p><p class="text-xs">Expected:${sc.expectedQty} | Counted:${sc.countedQty} (${esc(sc.countedBy)})</p></div><span class="text-xs font-bold px-2.5 py-1 rounded-full ${sc.variance===0?'bg-emerald-200':'bg-red-200 text-red-900'}">${sc.variance===0?'MATCHED':`${sc.variance} MISSING`}</span></div>`).join('')||'<p class="text-slate-400">No spot checks.</p>';
 
       document.getElementById('setStoreName').value=db.settings.storeName; document.getElementById('setPhones').value=db.settings.phones;
       document.getElementById('setEmail').value=db.settings.email; document.getElementById('setWebsite').value=db.settings.website;
       document.getElementById('setReportTime').value=db.settings.reportTime; document.getElementById('setCloseTime').value=db.settings.closeTime;
       document.getElementById('setCurrency').value=db.settings.currency; document.getElementById('setPin').value=db.settings.adminPin;
-      document.getElementById('setGeminiKey').value=db.settings.geminiKey||'';
+      document.getElementById('setGeminiKey').value=db.settings.geminiKey||''; document.getElementById('setVapidKey').value=db.settings.vapidPublicKey||'';
     }
 
-    async function saveEmployee(e){
-      e.preventDefault(); const id=document.getElementById('newEmpId').value.trim().toUpperCase();
-      if(getDB().employees.some(x=>x.id===id)) return alert('ID exists.');
-      await mutateDB(db=>{ db.employees.push({id,name:document.getElementById('newEmpName').value.trim(),ghanaCard:document.getElementById('newEmpGhanaCard').value.trim().toUpperCase(),whatsapp:document.getElementById('newEmpWhatsapp').value.trim(),phone:document.getElementById('newEmpPhone').value.trim(),secretCode:document.getElementById('newEmpCode').value.trim()}); });
-      e.target.reset(); document.getElementById('addEmpModal').classList.add('hidden'); renderAdminAll();
-    }
-    async function deleteEmployee(id){
-      if(!confirm(`Remove employee ${id}?`)) return;
-      await mutateDB(db=>{ db.employees=db.employees.filter(e=>e.id!==id); });
-      renderAdminAll();
-    }
-    function openAdmReceiveModal(){ document.getElementById('admRecCat').innerHTML=CATEGORIES.map(c=>`<option value="${c}">${c}</option>`).join(''); document.getElementById('admRecLoc').innerHTML=LOCATIONS.map(l=>`<option value="${l}">${l}</option>`).join(''); document.getElementById('admRecExp').value=addDays(365); document.getElementById('admReceiveModal').classList.remove('hidden'); }
+    async function saveEmployee(e){ e.preventDefault(); const id=document.getElementById('newEmpId').value.trim().toUpperCase(); if(getDB().employees.some(x=>x.id===id)) return alert('ID exists.'); await mutateDB(db=>{ db.employees.push({id,name:document.getElementById('newEmpName').value.trim(),ghanaCard:document.getElementById('newEmpGhanaCard').value.trim().toUpperCase(),whatsapp:document.getElementById('newEmpWhatsapp').value.trim(),phone:document.getElementById('newEmpPhone').value.trim(),secretCode:document.getElementById('newEmpCode').value.trim()}); }); e.target.reset(); document.getElementById('addEmpModal').classList.add('hidden'); renderAdminAll(); }
+    async function deleteEmployee(id){ if(!confirm(`Remove ${id}?`)) return; await mutateDB(db=>{ db.employees=db.employees.filter(e=>e.id!==id); }); renderAdminAll(); }
+    function openAdmReceiveModal(){ document.getElementById('admRecCat').innerHTML=CATEGORIES.map(c=>`<option value="${c}">${c}</option>`).join(''); document.getElementById('admRecLoc').innerHTML=LOCATIONS.map(l=>`<option value="${l}">${l}</option>`).join(''); document.getElementById('admRecBought').value=new Date().toISOString().split('T')[0]; document.getElementById('admRecExp').value=addDays(365); document.getElementById('admReceiveModal').classList.remove('hidden'); }
     async function saveAdmStock(e){
       e.preventDefault();
-      const name=document.getElementById('admRecName').value.trim(), cat=document.getElementById('admRecCat').value, loc=document.getElementById('admRecLoc').value, batchNo=document.getElementById('admRecBatch').value.trim(), exp=document.getElementById('admRecExp').value, cost=parseFloat(document.getElementById('admRecCost').value), price=parseFloat(document.getElementById('admRecPrice').value), qty=parseInt(document.getElementById('admRecQty').value,10), isSer=document.getElementById('admRecSer').checked;
-      await mutateDB(db=>{
-        let serials=[]; if(isSer){ const p=name.replace(/[^A-Za-z]/g,'').slice(0,3).toUpperCase()||'SN'; for(let i=0;i<qty;i++) serials.push(`${p}-${db.serialCounter++}`); }
-        db.batches.push({id:Date.now()+Math.floor(Math.random()*999),name,category:cat,batchNo,location:loc,cost,price,expiry:exp,isSerialized:isSer,serials,qty});
-        db.auditLogs.unshift({id:Date.now(),time:new Date().toISOString(),user:'Owner (USA)',action:'STOCK_ADDED',details:`Added ${qty}x ${name} to ${loc}`});
-      });
+      const name=document.getElementById('admRecName').value.trim(), cat=document.getElementById('admRecCat').value, loc=document.getElementById('admRecLoc').value, weight=document.getElementById('admRecWeight').value.trim(), size=document.getElementById('admRecSize').value.trim(), company=document.getElementById('admRecCompany').value.trim(), country=document.getElementById('admRecCountry').value.trim(), supplier=document.getElementById('admRecSupplier').value.trim(), fdaNo=document.getElementById('admRecFda').value.trim().toUpperCase(), batchNo=document.getElementById('admRecBatch').value.trim(), dateBought=document.getElementById('admRecBought').value, exp=document.getElementById('admRecExp').value, cost=parseFloat(document.getElementById('admRecCost').value), price=parseFloat(document.getElementById('admRecPrice').value), qty=parseInt(document.getElementById('admRecQty').value,10), storage=document.getElementById('admRecStorage').value, rxType=document.getElementById('admRecRx').value, isSer=document.getElementById('admRecSer').checked;
+      await mutateDB(db=>{ let serials=[]; if(isSer){ const p=name.replace(/[^A-Za-z]/g,'').slice(0,3).toUpperCase()||'SN'; for(let i=0;i<qty;i++) serials.push(`${p}-${db.serialCounter++}`); } db.batches.push({id:Date.now()+Math.floor(Math.random()*999),name,category:cat,location:loc,weight,size,company,country,supplier,fdaNo,batchNo,dateBought,expiry:exp,cost,price,qty,storage,rxType,isSerialized:isSer,serials}); db.auditLogs.unshift({id:Date.now(),time:new Date().toISOString(),user:'Owner (USA)',action:'STOCK_ADDED',details:`Added ${qty}x ${name} (${company}/${country})`}); });
       e.target.reset(); document.getElementById('admReceiveModal').classList.add('hidden'); renderAdminAll();
     }
-    async function restockBatch(id){
-      const b=getDB().batches.find(x=>x.id===id), addStr=prompt(`Add units to "${b.name}" (${b.location}):`,'10');
-      if(addStr===null) return; const add=parseInt(addStr,10); if(isNaN(add)||add<=0) return alert('Invalid quantity.');
-      await mutateDB(db=>{
-        const t=db.batches.find(x=>x.id===id);
-        if(t.isSerialized){ const p=t.name.replace(/[^A-Za-z]/g,'').slice(0,3).toUpperCase()||'SN'; for(let i=0;i<add;i++) t.serials.push(`${p}-${db.serialCounter++}`); t.qty=t.serials.length; }
-        else { t.qty+=add; }
-        db.auditLogs.unshift({id:Date.now(),time:new Date().toISOString(),user:'Owner (USA)',action:'RESTOCK',details:`Restocked +${add}x ${t.name} at ${t.location}`});
-      });
-      renderAdminAll();
-    }
+    async function restockBatch(id){ const b=getDB().batches.find(x=>x.id===id), addStr=prompt(`Add units to "${b.name}":`,'10'); if(addStr===null) return; const add=parseInt(addStr,10); if(isNaN(add)||add<=0) return; await mutateDB(db=>{ const t=db.batches.find(x=>x.id===id); if(t.isSerialized){ const p=t.name.replace(/[^A-Za-z]/g,'').slice(0,3).toUpperCase()||'SN'; for(let i=0;i<add;i++) t.serials.push(`${p}-${db.serialCounter++}`); t.qty=t.serials.length; } else t.qty+=add; }); renderAdminAll(); }
     async function updatePrice(id){ const b=getDB().batches.find(x=>x.id===id), np=prompt(`New selling price for "${b.name}":`,b.price); if(np===null) return; const p=parseFloat(np); if(isNaN(p)||p<0) return; await mutateDB(db=>{ db.batches.find(x=>x.id===id).price=p; }); renderAdminAll(); }
-    async function deleteBatch(id){ if(!confirm('Delete this product?')) return; await mutateDB(db=>{ db.batches=db.batches.filter(x=>x.id!==id); }); renderAdminAll(); }
-    async function sendAdmSpotCheck(e){ e.preventDefault(); const bid=parseInt(document.getElementById('admSpotSelect').value,10); if(!bid) return alert('Add products first.'); await mutateDB(db=>{ const b=db.batches.find(x=>x.id===bid); if(b) db.spotChecks.push({id:Date.now(),name:b.name,batchNo:b.batchNo,location:b.location,expectedQty:b.qty,countedQty:null,variance:null,countedBy:null,status:'pending'}); }); renderAdminAll(); }
-    async function saveAdmSettings(e){
-      e.preventDefault();
-      await mutateDB(db=>{
-        db.settings.storeName=document.getElementById('setStoreName').value.trim()||'JULIQUINES PHARMACY';
-        db.settings.phones=document.getElementById('setPhones').value.trim(); db.settings.email=document.getElementById('setEmail').value.trim();
-        db.settings.website=document.getElementById('setWebsite').value.trim(); db.settings.reportTime=document.getElementById('setReportTime').value||'07:30';
-        db.settings.closeTime=document.getElementById('setCloseTime').value||'20:00'; db.settings.currency=document.getElementById('setCurrency').value.trim()||'GH₵';
-        db.settings.adminPin=document.getElementById('setPin').value.trim()||'1234'; db.settings.geminiKey=document.getElementById('setGeminiKey').value.trim();
-      });
-      renderAdminAll(); alert('Settings saved & synced!');
-    }
+    async function deleteBatch(id){ if(!confirm('Delete?')) return; await mutateDB(db=>{ db.batches=db.batches.filter(x=>x.id!==id); }); renderAdminAll(); }
+    async function sendAdmSpotCheck(e){ e.preventDefault(); const bid=parseInt(document.getElementById('admSpotSelect').value,10); if(!bid) return; await mutateDB(db=>{ const b=db.batches.find(x=>x.id===bid); if(b) db.spotChecks.push({id:Date.now(),name:b.name,batchNo:b.batchNo,location:b.location,expectedQty:b.qty,countedQty:null,variance:null,countedBy:null,status:'pending'}); }); renderAdminAll(); }
+    async function saveAdmSettings(e){ e.preventDefault(); await mutateDB(db=>{ db.settings.storeName=document.getElementById('setStoreName').value.trim()||'JULIQUINES PHARMACY'; db.settings.phones=document.getElementById('setPhones').value.trim(); db.settings.email=document.getElementById('setEmail').value.trim(); db.settings.website=document.getElementById('setWebsite').value.trim(); db.settings.reportTime=document.getElementById('setReportTime').value||'07:30'; db.settings.closeTime=document.getElementById('setCloseTime').value||'20:00'; db.settings.currency=document.getElementById('setCurrency').value.trim()||'GH₵'; db.settings.adminPin=document.getElementById('setPin').value.trim()||'1234'; db.settings.geminiKey=document.getElementById('setGeminiKey').value.trim(); db.settings.vapidPublicKey=document.getElementById('setVapidKey').value.trim(); }); renderAdminAll(); alert('Settings saved!'); }
     window.addEventListener('storage', renderAdminAll);
     if(bc) bc.onmessage=renderAdminAll;
   </script>
